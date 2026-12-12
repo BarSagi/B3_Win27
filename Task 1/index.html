@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מוקד הזדמנויות - אשכול בית הכרם</title>
+  <!-- Tailwind (play CDN, as shown in class) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- ===== TOP NAVIGATION (same on every screen) ===== -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+    <nav class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="#home" class="flex items-center gap-2">
+        <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold">מ</span>
+        <span class="font-bold text-lg">מוקד הזדמנויות</span>
+      </a>
+      <div class="flex items-center gap-4 text-sm">
+        <a href="#home" data-nav="home" class="hover:text-indigo-600">בית</a>
+        <a href="#jobs" data-nav="jobs" class="hover:text-indigo-600">משרות</a>
+        <a href="#admin" data-nav="admin" class="hover:text-indigo-600">ניהול רשות</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
+
+    <!-- ===== SCREEN 1: HOME ===== -->
+    <section data-page="home" class="space-y-10">
+      <div class="bg-gradient-to-l from-indigo-600 to-indigo-800 text-white rounded-3xl p-8 md:p-12 grid gap-6 md:grid-cols-2 items-center">
+        <div class="space-y-4">
+          <h1 class="text-3xl md:text-4xl font-bold leading-tight">כל המשרות בחינוך הבלתי פורמלי והנוער, במקום אחד</h1>
+          <p class="text-indigo-100">משרות הדרכה ורכזות נוער מכל רשויות אשכול בית הכרם. סננו לפי יישוב, תחום, השכלה וניסיון.</p>
+          <div class="flex gap-3">
+            <a href="#jobs" class="bg-white text-indigo-700 font-semibold rounded-lg px-5 py-2">לצפייה במשרות</a>
+            <a href="#jobs" class="border border-white/60 rounded-lg px-5 py-2">חיפוש מהיר</a>
+          </div>
+        </div>
+
+        <!-- Questionnaire (3 questions) -->
+        <form id="quiz-form" class="bg-white text-slate-800 rounded-2xl p-6 space-y-4 shadow-lg">
+          <h2 class="font-bold text-lg">מצאו משרה שמתאימה לכם</h2>
+          <p class="text-sm text-slate-500">3 שאלות קצרות ונציג את 5 המשרות המתאימות ביותר</p>
+
+          <label class="block text-sm font-semibold">
+            1. באיזה יישוב אתם רוצים לעבוד?
+            <select id="q-municipality" name="q-municipality" class="mt-1 w-full border border-slate-300 rounded-lg p-2"></select>
+          </label>
+
+          <label class="block text-sm font-semibold">
+            2. איזה היקף משרה מתאים לכם?
+            <select id="q-scope" name="q-scope" class="mt-1 w-full border border-slate-300 rounded-lg p-2">
+              <option value="">לא משנה</option>
+              <option value="part">משרה חלקית</option>
+              <option value="full">משרה מלאה</option>
+            </select>
+          </label>
+
+          <label class="block text-sm font-semibold">
+            3. מה הניסיון שלכם?
+            <select id="q-experience" name="q-experience" class="mt-1 w-full border border-slate-300 rounded-lg p-2">
+              <option value="">לא משנה</option>
+              <option value="ללא ניסיון">ללא ניסיון</option>
+              <option value="עד שנה">עד שנה</option>
+              <option value="שנתיים ומעלה">שנתיים ומעלה</option>
+            </select>
+          </label>
+
+          <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg py-2">הצג לי משרות</button>
+        </form>
+      </div>
+
+      <!-- Quick stats (fake numbers) -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 text-center">
+          <p class="text-3xl font-bold text-indigo-700">24</p><p class="text-sm text-slate-500">משרות פעילות</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 text-center">
+          <p class="text-3xl font-bold text-indigo-700">8</p><p class="text-sm text-slate-500">רשויות באשכול</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 text-center">
+          <p class="text-3xl font-bold text-indigo-700">112</p><p class="text-sm text-slate-500">מועמדים רשומים</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 text-center">
+          <p class="text-3xl font-bold text-indigo-700">3</p><p class="text-sm text-slate-500">תחומים</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold mb-4">תחומים מובילים</h2>
+        <div class="grid gap-4 md:grid-cols-3">
+          <a href="#jobs" class="bg-white rounded-2xl border border-slate-200 p-5 hover:shadow-md transition">
+            <h3 class="font-bold">הדרכה</h3><p class="text-sm text-slate-600 mt-1">מדריכים בתנועות נוער ובמתנ"סים</p>
+          </a>
+          <a href="#jobs" class="bg-white rounded-2xl border border-slate-200 p-5 hover:shadow-md transition">
+            <h3 class="font-bold">ריכוז נוער</h3><p class="text-sm text-slate-600 mt-1">רכזים ורכזות ביישובים</p>
+          </a>
+          <a href="#jobs" class="bg-white rounded-2xl border border-slate-200 p-5 hover:shadow-md transition">
+            <h3 class="font-bold">הפעלת חוגים</h3><p class="text-sm text-slate-600 mt-1">חוגים, סדנאות ופעילויות</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 2: JOBS LIST + FILTERS ===== -->
+    <section data-page="jobs" class="hidden">
+      <div class="mb-6">
+        <h1 class="text-2xl font-bold">משרות פתוחות</h1>
+        <p id="jobs-count" class="text-sm text-slate-500"></p>
+      </div>
+
+      <div id="jobs-banner" class="hidden mb-4 bg-indigo-50 border border-indigo-200 text-indigo-800 rounded-xl p-3 text-sm">
+        אלה המשרות המתאימות ביותר לתשובות שלכם (עד 5). <button id="jobs-banner-reset" class="underline" type="button" onclick="document.getElementById('f-reset').click()">הצג את כל המשרות</button>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-4">
+        <!-- Filter sidebar -->
+        <aside id="filters" class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 h-fit">
+          <h2 class="font-bold">סינון</h2>
+          <label class="block text-sm">יישוב / רשות
+            <select id="f-municipality" class="mt-1 w-full border border-slate-300 rounded-lg p-2"></select>
+          </label>
+          <label class="block text-sm">תחום
+            <select id="f-roleType" class="mt-1 w-full border border-slate-300 rounded-lg p-2"></select>
+          </label>
+          <label class="block text-sm">היקף משרה
+            <select id="f-scope" class="mt-1 w-full border border-slate-300 rounded-lg p-2">
+              <option value="">הכל</option>
+              <option value="part">חלקית</option>
+              <option value="full">מלאה</option>
+            </select>
+          </label>
+          <label class="block text-sm">השכלה
+            <select id="f-education" class="mt-1 w-full border border-slate-300 rounded-lg p-2"></select>
+          </label>
+          <label class="block text-sm">ניסיון
+            <select id="f-experience" class="mt-1 w-full border border-slate-300 rounded-lg p-2"></select>
+          </label>
+          <button id="f-reset" type="button" class="w-full border border-slate-300 rounded-lg py-2 text-sm hover:bg-slate-100">איפוס סינון</button>
+        </aside>
+
+        <!-- Results -->
+        <div class="md:col-span-3 space-y-6">
+          <!-- Simple map placeholder: count per municipality -->
+          <div>
+            <h2 class="font-bold mb-2">מפת משרות לפי יישוב</h2>
+            <div id="jobs-map" class="grid gap-2 sm:grid-cols-3"></div>
+          </div>
+          <div id="jobs-list" class="grid gap-4 md:grid-cols-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 3: JOB DETAILS ===== -->
+    <section data-page="job" class="hidden">
+      <div id="job-detail"></div>
+    </section>
+
+    <!-- ===== SCREEN 4: APPLY FORM ===== -->
+    <section data-page="apply" class="hidden max-w-2xl mx-auto">
+      <a href="#jobs" class="text-sm text-indigo-600">→ חזרה למשרות</a>
+      <div class="mt-4 bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
+        <div>
+          <p class="text-sm text-slate-500">הגשת מועמדות למשרה</p>
+          <h1 id="apply-job-title" class="text-2xl font-bold"></h1>
+        </div>
+
+        <form id="apply-form" class="space-y-4">
+          <label class="block text-sm font-semibold">שם מלא *
+            <input name="a-name" type="text" class="mt-1 w-full border border-slate-300 rounded-lg p-2">
+          </label>
+          <label class="block text-sm font-semibold">טלפון *
+            <input name="a-phone" type="tel" class="mt-1 w-full border border-slate-300 rounded-lg p-2">
+          </label>
+          <label class="block text-sm font-semibold">קורות חיים (לא חובה)
+            <input name="a-cv" type="file" accept=".pdf,.doc,.docx" class="mt-1 w-full text-sm">
+          </label>
+          <label class="block text-sm font-semibold">מה הניסיון שלכם בהדרכה?
+            <textarea name="a-message" rows="3" class="mt-1 w-full border border-slate-300 rounded-lg p-2"></textarea>
+          </label>
+          <label class="flex items-start gap-2 text-sm">
+            <input type="checkbox" required class="mt-1">
+            <span>אני מאשר/ת שהפרטים נכונים ומסכים/ה לשמירתם לצורך הגשת המועמדות</span>
+          </label>
+          <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg py-2">שליחה</button>
+        </form>
+
+        <div id="apply-result" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl p-4 text-sm">
+          המועמדות נשלחה בהצלחה. נשלח אליכם עדכון כשהסטטוס ישתנה.
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 5: MUNICIPALITY ADMIN ===== -->
+    <section data-page="admin" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-bold">ניהול משרות - <span id="admin-muni-name"></span></h1>
+          <p class="text-sm text-slate-500">רואים רק את המשרות והמועמדים של הרשות שלכם</p>
+        </div>
+        <span class="text-xs bg-slate-200 rounded-full px-3 py-1">מחובר/ת: מנהל/ת רשות</span>
+      </div>
+
+      <div id="admin-stats" class="grid gap-4 md:grid-cols-3"></div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+        <h2 class="font-bold p-4">המשרות שלי</h2>
+        <table class="w-full text-sm text-right">
+          <thead class="bg-slate-100 text-slate-600">
+            <tr><th class="p-3">כותרת</th><th class="p-3">סטטוס</th><th class="p-3">מועמדים</th><th class="p-3">פעולות</th></tr>
+          </thead>
+          <tbody id="admin-jobs"></tbody>
+        </table>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+        <h2 class="font-bold p-4">מועמדים</h2>
+        <table class="w-full text-sm text-right">
+          <thead class="bg-slate-100 text-slate-600">
+            <tr><th class="p-3">שם</th><th class="p-3">משרה</th><th class="p-3">תאריך</th><th class="p-3">סטטוס</th></tr>
+          </thead>
+          <tbody id="admin-applicants"></tbody>
+        </table>
+      </div>
+
+      <form id="new-job-form" class="bg-white rounded-2xl border border-slate-200 p-6 grid gap-4 md:grid-cols-2">
+        <h2 class="font-bold md:col-span-2">פרסום משרה חדשה</h2>
+        <label class="block text-sm font-semibold md:col-span-2">כותרת המשרה *
+          <input name="n-title" type="text" class="mt-1 w-full border border-slate-300 rounded-lg p-2">
+        </label>
+        <label class="block text-sm font-semibold">תחום
+          <select name="n-roleType" id="n-roleType" class="mt-1 w-full border border-slate-300 rounded-lg p-2"></select>
+        </label>
+        <label class="block text-sm font-semibold">היקף משרה
+          <select name="n-scope" id="n-scope" class="mt-1 w-full border border-slate-300 rounded-lg p-2">
+            <option value="30">30%</option>
+            <option value="50">50%</option>
+            <option value="100">100%</option>
+          </select>
+        </label>
+        <label class="block text-sm font-semibold">מיקום
+          <input name="n-location" type="text" class="mt-1 w-full border border-slate-300 rounded-lg p-2">
+        </label>
+        <label class="block text-sm font-semibold">תאריך אחרון להגשה
+          <input name="n-deadline" type="date" class="mt-1 w-full border border-slate-300 rounded-lg p-2">
+        </label>
+        <label class="block text-sm font-semibold">השכלה
+          <select name="n-education" id="n-education" class="mt-1 w-full border border-slate-300 rounded-lg p-2"></select>
+        </label>
+        <label class="block text-sm font-semibold">ניסיון
+          <select name="n-experience" id="n-experience" class="mt-1 w-full border border-slate-300 rounded-lg p-2"></select>
+        </label>
+        <div class="md:col-span-2">
+          <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg px-6 py-2">פרסום</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 text-center text-xs text-slate-500 py-4">
+    מוקד הזדמנויות · אשכול בית הכרם
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
